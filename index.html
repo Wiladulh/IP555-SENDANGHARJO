@@ -25,9 +25,7 @@
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
-      background:
-        radial-gradient(ellipse at top, rgba(197,154,74,.14), transparent 55%),
-        #f2eadb;
+      background: var(--red);
       padding: 28px 16px 44px;
     }
     .sheet {
@@ -46,8 +44,10 @@
       justify-content: center;
       gap: 22px;
       text-align: center;
-      padding: 4px 12px 26px;
-      border-bottom: 2px solid var(--gold);
+      margin: calc(-1 * clamp(20px, 4vw, 48px)) calc(-1 * clamp(20px, 4vw, 48px)) 0;
+      padding: 28px 20px 26px;
+      background: var(--red);
+      border-bottom: 4px solid var(--gold);
     }
     .logo {
       width: 94px;
@@ -61,28 +61,28 @@
     }
     .eyebrow {
       margin: 0 0 7px;
-      color: var(--red);
+      color: var(--gold-light);
       font: 700 .78rem/1.4 Arial, sans-serif;
       letter-spacing: .2em;
       text-transform: uppercase;
     }
     h1 {
       margin: 0;
-      color: var(--red-dark);
+      color: var(--white);
       font-size: clamp(1.45rem, 4vw, 2.45rem);
       line-height: 1.12;
       letter-spacing: .035em;
     }
     .subtitle {
       margin: 8px 0 0;
-      color: var(--red);
+      color: var(--gold-light);
       font-size: clamp(.92rem, 2vw, 1.15rem);
       font-weight: 700;
       letter-spacing: .09em;
     }
     .location {
       margin: 5px 0 0;
-      color: var(--muted);
+      color: #fff;
       font: 700 .78rem Arial, sans-serif;
       letter-spacing: .16em;
     }
@@ -179,27 +179,36 @@
       line-height: 1.3;
       overflow-wrap: anywhere;
     }
+    .phone {
+      display: inline-block;
+      margin: 7px 0 0;
+      color: var(--muted);
+      font: 600 .82rem/1.4 Arial, sans-serif;
+      letter-spacing: .025em;
+      overflow-wrap: anywhere;
+    }
     .chair .name { font-size: 1.2rem; }
     .footer {
-      margin-top: 38px;
-      padding-top: 18px;
-      border-top: 1px solid var(--gold);
+      margin: 38px calc(-1 * clamp(20px, 4vw, 48px)) calc(-1 * clamp(20px, 4vw, 48px));
+      padding: 22px 18px 25px;
+      border-top: 4px solid var(--gold);
+      background: var(--red);
       text-align: center;
-      color: var(--red);
+      color: var(--white);
       font: 700 .76rem Arial, sans-serif;
       letter-spacing: .18em;
     }
     .footer span {
       display: block;
       margin-top: 7px;
-      color: var(--muted);
+      color: var(--gold-light);
       font:  .68rem Arial, sans-serif;
       letter-spacing: .08em;
     }
     @media (max-width: 760px) {
       body { padding: 12px 9px 25px; }
       .sheet { padding: 22px 17px; outline-offset: -8px; }
-      .masthead { flex-direction: column; gap: 12px; padding-bottom: 20px; }
+      .masthead { flex-direction: column; gap: 12px; margin: -22px -17px 0; padding: 24px 15px 20px; }
       .logo { width: 78px; height: 78px; }
       .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .admin-row { gap: 12px; }
@@ -207,6 +216,7 @@
       .portrait { width: 92px; height: 92px; }
       .chair .portrait { width: 118px; height: 118px; }
       .name { font-size: .92rem; }
+      .phone { font-size: .76rem; }
     }
     @media (max-width: 380px) {
       .admin-row { grid-template-columns: 1fr; }
@@ -241,6 +251,7 @@
           <img class="portrait" src="images/SHOHIBUL.jpg" alt="Foto Shohibul Abidin">
           <p class="role">Ketua</p>
           <h3 class="name">Shohibul Abidin</h3>
+          <p class="phone">085606247374</p>
         </article>
         <div class="connector" aria-hidden="true"></div>
         <div class="admin-row">
@@ -248,11 +259,13 @@
             <img class="portrait" src="images/Wiladul.jpg" alt="Foto Ahmad Wiladul Huda">
             <p class="role">Sekretaris</p>
             <h3 class="name">Ahmad Wiladul Huda</h3>
+          <p class="phone">085755904291</p>
           </article>
           <article class="person">
             <img class="portrait" src="images/hamim.jpg" alt="Foto Muhammad Ilhamim">
             <p class="role">Bendahara</p>
             <h3 class="name">Muhammad Ilhamim</h3>
+          <p class="phone">085736123922</p>
           </article>
         </div>
       </div>
@@ -265,21 +278,25 @@
           <img class="portrait" src="images/Arisaul.jpg" alt="Foto M. Arisaul Amin">
           <p class="role">Koordinator Kelompok Usaha</p>
           <h3 class="name">M. Arisaul Amin</h3>
+          <p class="phone">085704453153</p>
         </article>
         <article class="person">
           <img class="portrait" src="images/Qodir.jpg" alt="Foto Abdul Qodir">
           <p class="role">Operator Komputer</p>
           <h3 class="name">Abdul Qodir</h3>
+          <p class="phone">083144381162</p>
         </article>
         <article class="person">
           <img class="portrait" src="images/afthohan.jpg" alt="Foto Mohammad Afthohan">
           <p class="role">Satgas</p>
           <h3 class="name">Mohammad Afthohan</h3>
+          <p class="phone">085935038002</p>
         </article>
         <article class="person">
           <img class="portrait" src="images/dewi-asjani.jpg" alt="Foto Dewi Asjani">
           <p class="role">OB</p>
           <h3 class="name">Dewi Asjani</h3>
+          <p class="phone">085816209939</p>
         </article>
       </div>
     </section>
