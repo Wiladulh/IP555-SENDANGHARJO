@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#781d25">
+  <meta name="description" content="Struktur organisasi Dewan Perwakilan Sub Sektor (DPSS) Triple Five (IP555), Desa Sendangharjo.">
+  <title>Struktur Organisasi IP555 — Sendangharjo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --red: #781d25;
+      --red-dark: #4d1018;
+      --gold: #c59a4a;
+      --gold-light: #ead7a9;
+      --paper: #fffaf0;
+      --ink: #342b27;
+      --muted: #776b60;
+      --line: #d9c49b;
+      --white: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, rgba(197,154,74,.14), transparent 55%),
+        #f2eadb;
+      padding: 28px 16px 44px;
+    }
+    .sheet {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 48px);
+      background: var(--paper);
+      border: 1px solid var(--gold);
+      outline: 5px double rgba(197,154,74,.42);
+      outline-offset: -12px;
+      box-shadow: 0 18px 55px rgba(63,37,21,.14);
+    }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      text-align: center;
+      padding: 4px 12px 26px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .logo {
+      width: 94px;
+      height: 94px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid var(--gold);
+      padding: 5px;
+      flex: 0 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--red);
+      font: 700 .78rem/1.4 Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--red-dark);
+      font-size: clamp(1.45rem, 4vw, 2.45rem);
+      line-height: 1.12;
+      letter-spacing: .035em;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--red);
+      font-size: clamp(.92rem, 2vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: .09em;
+    }
+    .location {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font: 700 .78rem Arial, sans-serif;
+      letter-spacing: .16em;
+    }
+    .section-heading {
+      margin: 30px 0 18px;
+      text-align: center;
+      color: var(--red);
+      font: 700 .78rem Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 2px;
+      margin: 10px auto 0;
+      background: var(--gold);
+    }
+    .leadership {
+      display: grid;
+      justify-items: center;
+      gap: 0;
+    }
+    .connector {
+      width: 2px;
+      height: 27px;
+      background: var(--gold);
+    }
+    .admin-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      width: min(660px, 100%);
+      position: relative;
+    }
+    .admin-row::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: var(--gold);
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .person {
+      position: relative;
+      min-width: 0;
+      padding: 18px 13px 16px;
+      text-align: center;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(70,42,24,.06);
+    }
+    .person.chair {
+      width: min(310px, 100%);
+      border-top-color: var(--red);
+      padding: 22px 18px 19px;
+      background: linear-gradient(180deg, #fff 0%, #fff9eb 100%);
+    }
+    .admin-row .person { margin-top: 0; }
+    .portrait {
+      display: block;
+      width: 112px;
+      height: 112px;
+      max-width: 100%;
+      margin: 0 auto 13px;
+      object-fit: cover;
+      object-position: center 28%;
+      border: 3px solid var(--gold-light);
+      border-radius: 50%;
+      background: #eee5d6;
+    }
+    .chair .portrait { width: 132px; height: 132px; border-color: var(--gold); }
+    .role {
+      margin: 0 0 7px;
+      color: var(--red);
+      font: 700 .7rem/1.35 Arial, sans-serif;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .name {
+      margin: 0;
+      color: var(--red-dark);
+      font-size: 1.02rem;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .chair .name { font-size: 1.2rem; }
+    .footer {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--gold);
+      text-align: center;
+      color: var(--red);
+      font: 700 .76rem Arial, sans-serif;
+      letter-spacing: .18em;
+    }
+    .footer span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font:  .68rem Arial, sans-serif;
+      letter-spacing: .08em;
+    }
+    @media (max-width: 760px) {
+      body { padding: 12px 9px 25px; }
+      .sheet { padding: 22px 17px; outline-offset: -8px; }
+      .masthead { flex-direction: column; gap: 12px; padding-bottom: 20px; }
+      .logo { width: 78px; height: 78px; }
+      .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .admin-row { gap: 12px; }
+      .person { padding: 15px 9px; }
+      .portrait { width: 92px; height: 92px; }
+      .chair .portrait { width: 118px; height: 118px; }
+      .name { font-size: .92rem; }
+    }
+    @media (max-width: 380px) {
+      .admin-row { grid-template-columns: 1fr; }
+      .admin-row::before { display: none; }
+      .admin-row .person + .person { margin-top: 0; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .portrait { width: 82px; height: 82px; }
+    }
+    @media print {
+      body { padding: 0; background: white; }
+      .sheet { width: 100%; border: 0; outline: 0; box-shadow: none; }
+      .person { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <img class="logo" src="images/logo-sendangharjo.jpg" alt="Logo Sendangharjo">
+      <div>
+        <p class="eyebrow">Struktur Organisasi</p>
+        <h1>Dewan Perwakilan Sub Sektor</h1>
+        <p class="subtitle">TRIPLE FIVE (IP555)</p>
+        <p class="location">DESA SENDANGHARJO</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="pimpinan">
+      <h2 class="section-heading" id="pimpinan">Dewan Pimpinan</h2>
+      <div class="leadership">
+        <article class="person chair">
+          <img class="portrait" src="images/SHOHIBUL.jpg" alt="Foto Shohibul Abidin">
+          <p class="role">Ketua</p>
+          <h3 class="name">Shohibul Abidin</h3>
+        </article>
+        <div class="connector" aria-hidden="true"></div>
+        <div class="admin-row">
+          <article class="person">
+            <img class="portrait" src="images/Wiladul.jpg" alt="Foto Ahmad Wiladul Huda">
+            <p class="role">Sekretaris</p>
+            <h3 class="name">Ahmad Wiladul Huda</h3>
+          </article>
+          <article class="person">
+            <img class="portrait" src="images/hamim.jpg" alt="Foto Muhammad Ilhamim">
+            <p class="role">Bendahara</p>
+            <h3 class="name">Muhammad Ilhamim</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="pelaksana">
+      <h2 class="section-heading" id="pelaksana">Koordinator dan Pelaksana</h2>
+      <div class="team-grid">
+        <article class="person">
+          <img class="portrait" src="images/Arisaul.jpg" alt="Foto M. Arisaul Amin">
+          <p class="role">Koordinator Kelompok Usaha</p>
+          <h3 class="name">M. Arisaul Amin</h3>
+        </article>
+        <article class="person">
+          <img class="portrait" src="images/Qodir.jpg" alt="Foto Abdul Qodir">
+          <p class="role">Operator Komputer</p>
+          <h3 class="name">Abdul Qodir</h3>
+        </article>
+        <article class="person">
+          <img class="portrait" src="images/afthohan.jpg" alt="Foto Mohammad Afthohan">
+          <p class="role">Satgas</p>
+          <h3 class="name">Mohammad Afthohan</h3>
+        </article>
+        <article class="person">
+          <img class="portrait" src="images/dewi-asjani.jpg" alt="Foto Dewi Asjani">
+          <p class="role">OB</p>
+          <h3 class="name">Dewi Asjani</h3>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      BERSATU BERJUANG MAJU BERSAMA
+      <span>TRIPLE FIVE (IP555) · DESA SENDANGHARJO</span>
+    </footer>
+  </main>
+</body>
+</html>
