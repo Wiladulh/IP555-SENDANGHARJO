@@ -509,3 +509,17 @@
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
             pagebreak: { mode: ['css', 'legacy'], avoid: ['.person'] }
           }).from(document.querySelector('.sheet')).save();
+          status.textContent = 'PDF berhasil dibuat dan diunduh.';
+        } catch (error) {
+          console.error('PDF export failed:', error);
+          status.textContent = 'PDF gagal dibuat. Muat ulang halaman dan coba lagi.';
+        } finally {
+          button.disabled = false;
+          button.textContent = 'PDF';
+          window.setTimeout(() => { status.hidden = true; }, 4500);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
