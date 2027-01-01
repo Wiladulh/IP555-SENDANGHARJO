@@ -425,23 +425,23 @@
               backgroundColor: '#fffaf0',
               scrollX: 0,
               scrollY: 0,
-              windowWidth: 1200,
-              windowHeight: 900,
+              windowWidth: 760,
+              windowHeight: 1200,
               onclone: clonedDocument => {
                 const sheet = clonedDocument.querySelector('.sheet');
                 if (!sheet) return;
 
-                clonedDocument.documentElement.style.width = '1200px';
-                clonedDocument.body.style.width = '1200px';
+                clonedDocument.documentElement.style.width = '760px';
+                clonedDocument.body.style.width = '760px';
                 clonedDocument.body.style.padding = '0';
                 clonedDocument.body.style.margin = '0';
                 clonedDocument.body.style.background = '#fffaf0';
 
                 Object.assign(sheet.style, {
-                  width: '1120px',
+                  width: '720px',
                   maxWidth: 'none',
                   margin: '0 auto',
-                  padding: '18px',
+                  padding: '12px',
                   border: '1px solid #c59a4a',
                   outline: 'none',
                   boxShadow: 'none'
@@ -449,48 +449,48 @@
 
                 const masthead = sheet.querySelector('.masthead');
                 Object.assign(masthead.style, {
-                  margin: '-18px -18px 0',
-                  padding: '10px 18px',
+                  margin: '-12px -12px 0',
+                  padding: '5px 10px',
                   flexDirection: 'row',
-                  gap: '14px'
+                  gap: '9px'
                 });
                 Object.assign(sheet.querySelector('.logo').style, {
-                  width: '62px',
-                  height: '62px'
+                  width: '42px',
+                  height: '42px'
                 });
 
                 sheet.querySelectorAll('.section-heading').forEach(el => {
                   Object.assign(el.style, {
-                    margin: '10px 0 7px',
-                    fontSize: '.68rem'
+                    margin: '8px 0 5px',
+                    fontSize: '.62rem'
                   });
                 });
 
                 const chair = sheet.querySelector('.person.chair');
-                Object.assign(chair.style, { padding: '8px 12px' });
+                Object.assign(chair.style, { padding: '6px 10px' });
                 Object.assign(chair.querySelector('.portrait').style, {
-                  width: '72px',
-                  height: '72px',
-                  marginBottom: '5px'
+                  width: '58px',
+                  height: '58px',
+                  marginBottom: '3px'
                 });
 
-                Object.assign(sheet.querySelector('.connector').style, { height: '8px' });
+                Object.assign(sheet.querySelector('.connector').style, { height: '5px' });
 
                 Object.assign(sheet.querySelector('.admin-row').style, {
-                  width: '620px',
+                  width: '560px',
                   gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
                   gap: '12px'
                 });
 
                 Object.assign(sheet.querySelector('.team-grid').style, {
-                  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-                  gap: '8px',
-                  marginTop: '10px'
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: '7px',
+                  marginTop: '7px'
                 });
 
                 sheet.querySelectorAll('.person').forEach(el => {
                   Object.assign(el.style, {
-                    padding: '8px 7px',
+                    padding: '6px 6px',
                     boxShadow: 'none',
                     breakInside: 'avoid',
                     pageBreakInside: 'avoid'
@@ -498,43 +498,43 @@
                 });
                 sheet.querySelectorAll('.person:not(.chair) .portrait').forEach(el => {
                   Object.assign(el.style, {
-                    width: '60px',
-                    height: '60px',
-                    marginBottom: '5px'
+                    width: '48px',
+                    height: '48px',
+                    marginBottom: '3px'
                   });
                 });
                 sheet.querySelectorAll('.role').forEach(el => {
                   Object.assign(el.style, {
-                    fontSize: '.58rem',
-                    lineHeight: '1.2',
-                    marginBottom: '3px'
+                    fontSize: '.54rem',
+                    lineHeight: '1.15',
+                    marginBottom: '2px'
                   });
                 });
                 sheet.querySelectorAll('.name').forEach(el => {
                   Object.assign(el.style, {
-                    fontSize: '.78rem',
-                    lineHeight: '1.15'
+                    fontSize: '.72rem',
+                    lineHeight: '1.12'
                   });
                 });
                 sheet.querySelectorAll('.phone').forEach(el => {
                   Object.assign(el.style, {
-                    fontSize: '.64rem',
-                    lineHeight: '1.2',
-                    marginTop: '3px'
+                    fontSize: '.58rem',
+                    lineHeight: '1.15',
+                    marginTop: '2px'
                   });
                 });
 
                 Object.assign(sheet.querySelector('.footer').style, {
-                  margin: '12px -18px -18px',
-                  padding: '10px 12px',
-                  fontSize: '.62rem',
+                  margin: '8px -12px -12px',
+                  padding: '7px 10px',
+                  fontSize: '.56rem',
                   lineHeight: '1.3'
                 });
-                sheet.querySelector('.footer span').style.fontSize = '.58rem';
+                sheet.querySelector('.footer span').style.fontSize = '.52rem';
               }
             },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape', compress: true },
-            pagebreak: { mode: ['avoid-all'] }
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+            pagebreak: { mode: ['css'] }
           }).from(document.querySelector('.sheet')).save();
           status.textContent = 'PDF berhasil dibuat dan diunduh.';
         } catch (error) {
