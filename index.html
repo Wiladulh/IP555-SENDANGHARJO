@@ -225,6 +225,48 @@
       .team-grid { grid-template-columns: 1fr 1fr; }
       .portrait { width: 82px; height: 82px; }
     }
+
+    .pdf-download {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      padding: 0;
+      border: 2px solid var(--gold-light);
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(0,0,0,.28);
+      font: 700 .82rem Arial, sans-serif;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .pdf-download:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .pdf-download:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .pdf-download:disabled { opacity: .75; cursor: wait; transform: none; }
+    .pdf-download-status {
+      position: fixed;
+      right: max(82px, calc(env(safe-area-inset-right) + 82px));
+      bottom: max(31px, calc(env(safe-area-inset-bottom) + 31px));
+      z-index: 1000;
+      max-width: min(230px, calc(100vw - 110px));
+      color: var(--white);
+      background: var(--red-dark);
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      padding: 8px 11px;
+      font: 600 .76rem/1.35 Arial, sans-serif;
+      box-shadow: 0 3px 12px rgba(0,0,0,.2);
+    }
+    .pdf-download-status[hidden] { display: none; }
+    @media print {
+      .pdf-download, .pdf-download-status { display: none !important; }
+    }
     @media print {
       body { padding: 0; background: white; }
       .sheet { width: 100%; border: 0; outline: 0; box-shadow: none; }
@@ -306,5 +348,70 @@
       <span>TRIPLE FIVE (IP555) · DESA SENDANGHARJO</span>
     </footer>
   </main>
+
+  <button class="pdf-download" id="download-pdf" type="button"
+          aria-label="Unduh struktur organisasi sebagai PDF" title="Unduh PDF">PDF</button>
+  <div class="pdf-download-status" id="pdf-status" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+          integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLus+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    (() => {
+      const button = document.getElementById('download-pdf');
+      const status = document.getElementById('pdf-status');
+
+      button.addEventListener('click', async () => {
+        if (button.disabled) return;
+
+        if (typeof window.html2pdf !== 'function') {
+          status.textContent = 'Fitur PDF gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.';
+          status.hidden = false;
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = '...';
+        status.textContent = 'Sedang membuat file PDF…';
+        status.hidden = false;
+
+        try {
+          const images = Array.from(document.querySelectorAll('.sheet img'));
+          await Promise.all(images.map(image => {
+            if (image.complete && image.naturalWidth > 0) return Promise.resolve();
+            if (typeof image.decode === 'function') return image.decode().catch(() => {});
+            return new Promise(resolve => {
+              image.addEventListener('load', resolve, { once: true });
+              image.addEventListener('error', resolve, { once: true });
+            });
+          }));
+
+          await window.html2pdf().set({
+            margin: [6, 6, 6, 6],
+            filename: 'Struktur-Organisasi-IP555-Sendangharjo.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: {
+              scale: 2,
+              useCORS: true,
+              backgroundColor: '#fffaf0',
+              scrollX: 0,
+              scrollY: 0
+            },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
+            pagebreak: { mode: ['css', 'legacy'], avoid: ['.person'] }
+          }).from(document.querySelector('.sheet')).save();
+
+          status.textContent = 'PDF berhasil dibuat dan diunduh.';
+        } catch (error) {
+          console.error('PDF export failed:', error);
+          status.textContent = 'PDF gagal dibuat. Muat ulang halaman dan coba lagi.';
+        } finally {
+          button.disabled = false;
+          button.textContent = 'PDF';
+          window.setTimeout(() => { status.hidden = true; }, 4500);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
