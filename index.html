@@ -416,9 +416,9 @@
           }));
 
           await window.html2pdf().set({
-            margin: [5, 5, 5, 5],
+            margin: [4, 4, 4, 4],
             filename: 'Struktur-Organisasi-IP555-Sendangharjo.pdf',
-            image: { type: 'jpeg', quality: 0.98 },
+            image: { type: 'jpeg', quality: 0.99 },
             html2canvas: {
               scale: 2,
               useCORS: true,
@@ -426,6 +426,7 @@
               scrollX: 0,
               scrollY: 0,
               windowWidth: 1200,
+              windowHeight: 900,
               onclone: clonedDocument => {
                 const sheet = clonedDocument.querySelector('.sheet');
                 if (!sheet) return;
@@ -440,7 +441,7 @@
                   width: '1120px',
                   maxWidth: 'none',
                   margin: '0 auto',
-                  padding: '24px',
+                  padding: '18px',
                   border: '1px solid #c59a4a',
                   outline: 'none',
                   boxShadow: 'none'
@@ -448,66 +449,92 @@
 
                 const masthead = sheet.querySelector('.masthead');
                 Object.assign(masthead.style, {
-                  margin: '-24px -24px 0',
-                  padding: '16px 20px',
+                  margin: '-18px -18px 0',
+                  padding: '10px 18px',
                   flexDirection: 'row',
-                  gap: '18px'
+                  gap: '14px'
                 });
-                const logo = sheet.querySelector('.logo');
-                Object.assign(logo.style, { width: '72px', height: '72px' });
+                Object.assign(sheet.querySelector('.logo').style, {
+                  width: '62px',
+                  height: '62px'
+                });
 
                 sheet.querySelectorAll('.section-heading').forEach(el => {
-                  el.style.margin = '16px 0 10px';
+                  Object.assign(el.style, {
+                    margin: '10px 0 7px',
+                    fontSize: '.68rem'
+                  });
                 });
 
                 const chair = sheet.querySelector('.person.chair');
-                Object.assign(chair.style, { padding: '12px 14px' });
-                const chairPortrait = chair.querySelector('.portrait');
-                Object.assign(chairPortrait.style, { width: '88px', height: '88px', marginBottom: '7px' });
-
-                const connector = sheet.querySelector('.connector');
-                Object.assign(connector.style, { height: '14px' });
-
-                const admin = sheet.querySelector('.admin-row');
-                Object.assign(admin.style, { width: '660px', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '16px' });
-
-                const team = sheet.querySelector('.team-grid');
-                Object.assign(team.style, {
-                  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-                  gap: '12px',
-                  marginTop: '14px'
+                Object.assign(chair.style, { padding: '8px 12px' });
+                Object.assign(chair.querySelector('.portrait').style, {
+                  width: '72px',
+                  height: '72px',
+                  marginBottom: '5px'
                 });
 
-                sheet.querySelectorAll('.person:not(.chair)').forEach(el => {
-                  Object.assign(el.style, { padding: '10px 9px', boxShadow: 'none' });
+                Object.assign(sheet.querySelector('.connector').style, { height: '8px' });
+
+                Object.assign(sheet.querySelector('.admin-row').style, {
+                  width: '620px',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: '12px'
+                });
+
+                Object.assign(sheet.querySelector('.team-grid').style, {
+                  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+                  gap: '8px',
+                  marginTop: '10px'
+                });
+
+                sheet.querySelectorAll('.person').forEach(el => {
+                  Object.assign(el.style, {
+                    padding: '8px 7px',
+                    boxShadow: 'none',
+                    breakInside: 'avoid',
+                    pageBreakInside: 'avoid'
+                  });
                 });
                 sheet.querySelectorAll('.person:not(.chair) .portrait').forEach(el => {
-                  Object.assign(el.style, { width: '76px', height: '76px', marginBottom: '7px' });
+                  Object.assign(el.style, {
+                    width: '60px',
+                    height: '60px',
+                    marginBottom: '5px'
+                  });
                 });
                 sheet.querySelectorAll('.role').forEach(el => {
-                  el.style.fontSize = '.64rem';
-                  el.style.marginBottom = '4px';
+                  Object.assign(el.style, {
+                    fontSize: '.58rem',
+                    lineHeight: '1.2',
+                    marginBottom: '3px'
+                  });
                 });
                 sheet.querySelectorAll('.name').forEach(el => {
-                  el.style.fontSize = '.9rem';
-                  el.style.lineHeight = '1.2';
+                  Object.assign(el.style, {
+                    fontSize: '.78rem',
+                    lineHeight: '1.15'
+                  });
                 });
                 sheet.querySelectorAll('.phone').forEach(el => {
-                  el.style.fontSize = '.72rem';
-                  el.style.marginTop = '4px';
+                  Object.assign(el.style, {
+                    fontSize: '.64rem',
+                    lineHeight: '1.2',
+                    marginTop: '3px'
+                  });
                 });
 
-                const footer = sheet.querySelector('.footer');
-                Object.assign(footer.style, {
-                  margin: '18px -24px -24px',
-                  padding: '14px 16px',
-                  fontSize: '.68rem'
+                Object.assign(sheet.querySelector('.footer').style, {
+                  margin: '12px -18px -18px',
+                  padding: '10px 12px',
+                  fontSize: '.62rem',
+                  lineHeight: '1.3'
                 });
-                footer.querySelector('span').style.fontSize = '.62rem';
+                sheet.querySelector('.footer span').style.fontSize = '.58rem';
               }
             },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
-            pagebreak: { mode: ['css', 'legacy'], avoid: ['.person'] }
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape', compress: true },
+            pagebreak: { mode: ['avoid-all'] }
           }).from(document.querySelector('.sheet')).save();
           status.textContent = 'PDF berhasil dibuat dan diunduh.';
         } catch (error) {
